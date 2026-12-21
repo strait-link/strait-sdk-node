@@ -29,4 +29,4 @@ so it belongs on your backend only. Read the key from an environment variable;
 never put it in an app, a web page or a public repo. Apps and web pages use the
 **publishable** key (`st_pub_live_…` / `st_pub_test_…`) with the mobile and web
 SDKs instead. If a secret key leaks, revoke it in the dashboard
-(Settings → Secret keys) right away and create a new one.
+(developer page → Keys) right away and create a new one.

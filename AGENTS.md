@@ -16,8 +16,8 @@ SDK; `strait` on npm belongs to someone else.
 
 ## Keys (the rule agents get wrong most)
 
-- **Publishable key** `st_pub_live_…` (Dashboard → Get started): for apps and websites (the mobile and web SDKs). This SDK doesn't use it.
-- **Secret key** `st_live_…` (Dashboard → Settings → Secret keys): what this SDK takes (`apiKey`). Read it from an environment variable on the server; never ship it in an app, a web page or a public repo. If it leaks, revoke it in the dashboard.
+- **Publishable key** `st_pub_live_…` (your developer page → Keys): for apps and websites (the mobile and web SDKs). This SDK doesn't use it.
+- **Secret key** `st_live_…` (developer page → Keys): what this SDK takes (`apiKey`). Read it from an environment variable on the server; never ship it in an app, a web page or a public repo. If it leaks, revoke it in the dashboard.
 - Never commit either key's real value to this repo, tests or examples. Use placeholders like `st_pub_live_…`.
 
 ## Receive links: the one pattern
@@ -70,7 +70,7 @@ simulated iPhone result is not proof of a match.
 These need a person. Don't work around them, don't invent values, and don't mark the task done without them:
 
 - **Signing up** and creating the workspace at https://app.straitlink.in (there is no signup API).
-- **The secret key** `st_live_…` (Dashboard → Settings → Secret keys). Ask the human to put it in the server's
+- **The secret key** `st_live_…` (developer page → Keys). Ask the human to put it in the server's
   environment; never ask them to paste it into chat, code or a commit.
 - **Dashboard settings**: the workspace handle (custom link domains are coming soon), Android package and SHA-256 fingerprints,
   iOS team ID and bundle ID.

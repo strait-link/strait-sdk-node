@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New methods for the API's newer secret-key operations: `getFunnel`, `listInstalls` (one page at a time, with
+  `nextCursor`), `getAppSetup`, `verifyAppSetup`, `getUninstallTracking`, `setUninstallTracking`, and
+  `listClosedWorkspaces` / `reopenWorkspace` (dashboard sessions only; a key is refused). `openapi.json` re-pinned
+  from strait.link, so the daily drift check passes again.
 - Docs: iPhone install matching is live (proven on a real iPhone 13, iOS 26.1, 22 Dec 2026) and stays off by
   default until the workspace owner switches it on. The README and AGENTS.md no longer call it opt-in or beta.
   No code change.

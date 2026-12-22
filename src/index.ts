@@ -423,6 +423,52 @@ export class StraitClient {
     return this.request('POST', '/v1/workspace/close', input);
   }
 
+  /** The journey funnel (taps, opens, installs, goal steps) for a period, optionally for one link, campaign or channel. */
+  getFunnel(
+    q: { from?: string; to?: string; tz?: string; link_id?: string; campaign?: string; channel?: string; compare?: '0' | '1'; goal?: string } = {},
+  ): Promise<Record<string, unknown>> {
+    return this.request('GET', '/v1/funnel', undefined, true, q);
+  }
+
+  /** Installs, newest first, a page at a time (pass `nextCursor` back as `cursor`). */
+  listInstalls(q: { limit?: number; cursor?: string; from?: string; to?: string } = {}): Promise<{ installs: Array<Record<string, unknown>>; nextCursor: string | null }> {
+    return this.request('GET', '/v1/installs', undefined, true, q);
+  }
+
+  /** The app setup: Android package and fingerprints, iPhone team and bundle ids. */
+  getAppSetup(): Promise<Record<string, unknown>> {
+    return this.request('GET', '/v1/app');
+  }
+
+  /** Check the app integration (app-site-association files, fingerprints) and get pass/warn/fail rows. */
+  verifyAppSetup(): Promise<Record<string, unknown>> {
+    return this.request('GET', '/v1/app/verify');
+  }
+
+  /** Uninstall tracking: on or off, and which push credentials are set (never the keys themselves). */
+  getUninstallTracking(): Promise<Record<string, unknown>> {
+    return this.request('GET', '/v1/uninstall-tracking');
+  }
+
+  /** Turn uninstall tracking on or off and set the push credentials (Firebase service account, APNs .p8 key). */
+  setUninstallTracking(input: {
+    enabled?: boolean;
+    android?: { serviceAccount?: string | Record<string, unknown> } | null;
+    ios?: { key?: string; keyId?: string; teamId?: string; bundleId?: string; sandbox?: boolean } | null;
+  }): Promise<Record<string, unknown>> {
+    return this.request('PUT', '/v1/uninstall-tracking', input);
+  }
+
+  /** Businesses you closed in the last 30 days. Dashboard sessions only (an API key is refused). */
+  listClosedWorkspaces(): Promise<Record<string, unknown>> {
+    return this.request('GET', '/v1/workspace/closed');
+  }
+
+  /** Open a closed business again within 30 days. Dashboard sessions only (an API key is refused). */
+  reopenWorkspace(input: { tenantId: string }): Promise<Record<string, unknown>> {
+    return this.request('POST', '/v1/workspace/reopen', input);
+  }
+
   /** Record a conversion/revenue event (authenticated with your secret key). */
   recordEvent(input: SendEventInput): Promise<{ ok: boolean; clickId: string | null; linkId: string | null }> {
     return this.request('POST', '/v1/event', input);

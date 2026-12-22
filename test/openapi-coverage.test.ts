@@ -42,6 +42,14 @@ const ARGS: Record<string, unknown[]> = {
   getWorkspace: [],
   closeWorkspace: [{ tenantId: '00000000-0000-0000-0000-000000000000', confirm: 'hilltop' }],
   recordEvent: [{ event: 'signup' }],
+  getFunnel: [],
+  listInstalls: [],
+  getAppSetup: [],
+  verifyAppSetup: [],
+  getUninstallTracking: [],
+  setUninstallTracking: [{ enabled: false }],
+  listClosedWorkspaces: [],
+  reopenWorkspace: [{ tenantId: '00000000-0000-0000-0000-000000000000' }],
 };
 const PARAM: Record<string, string> = { slug: 'the-slug', id: 'wh-id', hostname: 'go.example.com' };
 

@@ -62,8 +62,8 @@ curl -s -H "Authorization: Bearer $STRAIT_SECRET_KEY" \
 curl -s "https://strait.link/v1/tools/app-links?domain=hilltop.strait.link"
 ```
 
-Both are in the OpenAPI description (https://strait.link/v1/openapi.json). iPhone install matching is in beta, so a
-simulated iPhone result is not proof of a match.
+Both are in the OpenAPI description (https://strait.link/v1/openapi.json). iPhone install matching is live but off by default
+(the workspace owner switches it on), so a simulated iPhone result is not proof of a match.
 
 ## Stop and ask the human
 
@@ -90,7 +90,8 @@ These need a person. Don't work around them, don't invent values, and don't mark
   headers `X-Strait-*`. Don't rename them.
 - Brand: Strait (the company name is never spelt "Straight"). "Straight" and "Stamped" name the two halves of
   the product (the tap goes straight to the exact screen; every tap is recorded); the tagline is "Straight to the screen. On the record." Don't write superlatives ("best", "cheapest") or speed / match-rate numbers in
-  docs or comments. iPhone install matching is in beta.
+  docs or comments. iPhone install matching is live, off by default (the workspace owner switches it on), and an
+  Estimated match. Never call it beta, experimental or opt-in.
 
 ## More
 

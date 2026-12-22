@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Docs: iPhone install matching is live (proven on a real iPhone 13, iOS 26.1, 22 Dec 2026) and stays off by
+  default until the workspace owner switches it on. The README and AGENTS.md no longer call it opt-in or beta.
+  No code change.
+
 ## 0.8.2 (8 Nov 2026)
 
 - README: iPhone install matching is "Opt-in" (was "◐ Beta"), matching "iPhone links: live · install matching: opt-in" on the website and in every SDK.

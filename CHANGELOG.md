@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Docs: `listTaps`, `listEvents` and `listInstalls` return the oldest first, as the API does; their comments said
+  newest first. No code change.
 - New methods for the API's newer secret-key operations: `getFunnel`, `listInstalls` (one page at a time, with
   `nextCursor`), `getAppSetup`, `verifyAppSetup`, `getUninstallTracking`, `setUninstallTracking`, and
   `listClosedWorkspaces` / `reopenWorkspace` (dashboard sessions only; a key is refused). `openapi.json` re-pinned

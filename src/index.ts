@@ -400,12 +400,12 @@ export class StraitClient {
     return this.file('/v1/qr.zip', { campaign, ...opts });
   }
 
-  /** Taps, newest first, a page at a time (pass `nextCursor` back as `cursor`). */
+  /** Taps, oldest first, a page at a time (pass `nextCursor` back as `cursor`). */
   listTaps(q: { limit?: number; cursor?: string; from?: string; to?: string; link?: string } = {}): Promise<{ taps: Tap[]; nextCursor: string | null }> {
     return this.request('GET', '/v1/taps', undefined, true, q);
   }
 
-  /** Conversion events, newest first, a page at a time; `name` keeps one kind (e.g. `purchase`). */
+  /** Conversion events, oldest first, a page at a time; `name` keeps one kind (e.g. `purchase`). */
   listEvents(q: { limit?: number; cursor?: string; from?: string; to?: string; name?: string } = {}): Promise<{ events: ConversionEvent[]; nextCursor: string | null }> {
     return this.request('GET', '/v1/events', undefined, true, q);
   }
@@ -430,7 +430,7 @@ export class StraitClient {
     return this.request('GET', '/v1/funnel', undefined, true, q);
   }
 
-  /** Installs, newest first, a page at a time (pass `nextCursor` back as `cursor`). */
+  /** Installs, oldest first, a page at a time (pass `nextCursor` back as `cursor`). */
   listInstalls(q: { limit?: number; cursor?: string; from?: string; to?: string } = {}): Promise<{ installs: Array<Record<string, unknown>>; nextCursor: string | null }> {
     return this.request('GET', '/v1/installs', undefined, true, q);
   }

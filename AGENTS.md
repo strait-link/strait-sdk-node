@@ -72,9 +72,9 @@ These need a person. Don't work around them, don't invent values, and don't mark
 - **Signing up** and creating the workspace at https://app.straitlink.in (there is no signup API).
 - **The secret key** `st_live_…` (developer page → Keys). Ask the human to put it in the server's
   environment; never ask them to paste it into chat, code or a commit.
-- **Dashboard settings**: the workspace handle (custom link domains are coming soon), Android package and SHA-256 fingerprints,
+- **Dashboard settings**: the workspace handle (or custom link domain), Android package and SHA-256 fingerprints,
   iOS team ID and bundle ID.
-- **Store and DNS changes**: Play Console or App Store uploads, DNS records for a custom domain (once custom domains ship; they are coming soon).
+- **Store and DNS changes**: Play Console or App Store uploads, DNS records for a custom domain.
 - **Anything that costs money** or changes the plan.
 - **A real-device test** on an Android phone and an iPhone before calling the integration finished.
 - **Publishing this package** to npm, or any release tag (the Strait team does that; see PUBLISHING.md).

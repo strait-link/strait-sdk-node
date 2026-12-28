@@ -50,6 +50,9 @@ const ARGS: Record<string, unknown[]> = {
   setUninstallTracking: [{ enabled: false }],
   listClosedWorkspaces: [],
   reopenWorkspace: [{ tenantId: '00000000-0000-0000-0000-000000000000' }],
+  makeSharePage: [{ tenantId: '00000000-0000-0000-0000-000000000000' }],
+  getSharePage: [{ tenantId: '00000000-0000-0000-0000-000000000000' }],
+  stopSharePage: [{ tenantId: '00000000-0000-0000-0000-000000000000' }],
 };
 const PARAM: Record<string, string> = { slug: 'the-slug', id: 'wh-id', hostname: 'go.example.com' };
 

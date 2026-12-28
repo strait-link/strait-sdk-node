@@ -469,6 +469,26 @@ export class StraitClient {
     return this.request('POST', '/v1/workspace/reopen', input);
   }
 
+  /**
+   * Make the client share page: one read-only link to your numbers, for a client. A new one stops the old link at
+   * once, and the link is in this answer only. Dashboard sessions only (an API key is refused).
+   * @param input.days how long the link works, 1 to 90 (30 by default)
+   * @param input.money show revenue too (owner only)
+   */
+  makeSharePage(input: { tenantId: string; days?: number; money?: boolean }): Promise<Record<string, unknown>> {
+    return this.request('POST', '/v1/share-page', input);
+  }
+
+  /** Is a client share page live? Never returns the link. Dashboard sessions only (an API key is refused). */
+  getSharePage(q: { tenantId: string }): Promise<Record<string, unknown>> {
+    return this.request('GET', '/v1/share-page', undefined, true, q);
+  }
+
+  /** Stop the client share page now. Dashboard sessions only (an API key is refused). */
+  stopSharePage(input: { tenantId: string }): Promise<Record<string, unknown>> {
+    return this.request('DELETE', '/v1/share-page', input);
+  }
+
   /** Record a conversion/revenue event (authenticated with your secret key). */
   recordEvent(input: SendEventInput): Promise<{ ok: boolean; clickId: string | null; linkId: string | null }> {
     return this.request('POST', '/v1/event', input);

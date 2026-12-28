@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.9.1 (28 Dec 2026)
+
+- `Link` types `warnings`: when you send `createLink` or `updateLink` a field the API does not read (a typo such as
+  `expires_at`), the answer names it. The API already sent this; no change in what the SDK does.
+
 ## 0.9.0 (28 Dec 2026)
 
 - New methods `makeSharePage`, `getSharePage` and `stopSharePage` for the client share page (dashboard sessions only;

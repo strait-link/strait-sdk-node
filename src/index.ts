@@ -36,6 +36,11 @@ export interface Link {
   passwordProtected?: boolean;
   variants?: Array<{ url: string; weight?: number }>;
   referralCode?: string;
+  /**
+   * Only on the answers of `createLink` and `updateLink`: fields you sent that the API does not read, such as a typo
+   * (`expires_at`). The link was saved without them. Names only, at most 10.
+   */
+  warnings?: Array<{ code: 'unknown_field'; field: string }>;
   [field: string]: unknown;
 }
 

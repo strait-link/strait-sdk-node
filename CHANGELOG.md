@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.9.0 (28 Dec 2026)
+
+- New methods `makeSharePage`, `getSharePage` and `stopSharePage` for the client share page (dashboard sessions only;
+  a key is refused). `openapi.json` re-pinned from strait.link, so the daily drift check passes again.
 - Docs: `listTaps`, `listEvents` and `listInstalls` return the oldest first, as the API does; their comments said
   newest first. No code change.
 - New methods for the API's newer secret-key operations: `getFunnel`, `listInstalls` (one page at a time, with
